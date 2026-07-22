@@ -265,17 +265,17 @@
                                                         }
                                                 </CascadingValue>
                                             </tr>
-                                            @if ((DataGrid.ChildRowContent != null || DataGrid.ChildRowRenderer != null) && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
+                                            @if ((ChildRowContent != null || ChildRowRenderer != null) && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
                                             {
-                                                @if (DataGrid.ChildRowRenderer != null)
+                                                @if (ChildRowRenderer != null)
                                                 {
-                                                    @DataGrid.ChildRowRenderer(new CellContext<T>(DataGrid, itemBag.Item))
+                                                    @ChildRowRenderer(new CellContext<T>(this, item))
                                                 }
-                                                @if (DataGrid.ChildRowContent != null)
+                                                @if (ChildRowContent != null)
                                                 {
                                                     <tr class="mud-table-row">
                                                         <td class="mud-table-cell mud-table-child-content" colspan="1000">
-                                                            @DataGrid.ChildRowContent(new CellContext<T>(DataGrid, itemBag.Item))
+                                                            @ChildRowContent(new CellContext<T>(this, item))
                                                         </td>
                                                     </tr>
                                                 }
