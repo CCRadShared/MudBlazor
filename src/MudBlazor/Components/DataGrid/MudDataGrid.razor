@@ -261,20 +261,26 @@
                                                             if (!column.HiddenState.Value)
                                                             {
                                                                 @Cell(column, item)
-                                                            }
+                                                            } 
                                                         }
-                                                    </CascadingValue>
-                                                </tr>
-                                                @if (ChildRowContent != null && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
+                                                </CascadingValue>
+                                            </tr>
+                                            @if ((DataGrid.ChildRowContent != null || DataGrid.ChildRowRenderer != null) && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
+                                            {
+                                                @if (DataGrid.ChildRowRenderer != null)
+                                                {
+                                                    @DataGrid.ChildRowRenderer(new CellContext<T>(DataGrid, itemBag.Item))
+                                                }
+                                                @if (DataGrid.ChildRowContent != null)
                                                 {
                                                     <tr class="mud-table-row">
-                                                        <td class="mud-table-cell" colspan="1000">
-                                                            @ChildRowContent(new CellContext<T>(this, item))
+                                                        <td class="mud-table-cell mud-table-child-content" colspan="1000">
+                                                            @DataGrid.ChildRowContent(new CellContext<T>(DataGrid, itemBag.Item))
                                                         </td>
                                                     </tr>
                                                 }
-                                                @{ rowIndex++; }
-                                            </ChildContent>
+                                            }
+                                            @{ rowIndex++; }
                                         </MudVirtualize>
                                         @*Group Footer*@
                                         <tr class="mud-table-row">
