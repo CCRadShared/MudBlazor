@@ -84,8 +84,8 @@
 
   <PropertyGroup>
     <SassCompilerEnableWatcher>false</SassCompilerEnableWatcher>
-    <AssemblyVersion>7.4.0</AssemblyVersion>
-    <Version>7.4.0</Version>
+    <AssemblyVersion>7.4.0.2</AssemblyVersion>
+    <Version>7.4.0.2</Version>
   </PropertyGroup>
 
   <ItemGroup>

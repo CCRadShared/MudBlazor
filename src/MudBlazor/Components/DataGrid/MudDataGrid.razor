@@ -261,17 +261,24 @@
                                                             if (!column.HiddenState.Value)
                                                             {
                                                                 @Cell(column, item)
-                                                            }
+                                                            } 
                                                         }
                                                     </CascadingValue>
                                                 </tr>
-                                                @if (ChildRowContent != null && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
+                                                @if ((ChildRowContent != null || ChildRowRenderer != null) && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
                                                 {
-                                                    <tr class="mud-table-row">
-                                                        <td class="mud-table-cell" colspan="1000">
-                                                            @ChildRowContent(new CellContext<T>(this, item))
-                                                        </td>
-                                                    </tr>
+                                                    @if (ChildRowRenderer != null)
+                                                    {
+                                                        @ChildRowRenderer(new CellContext<T>(this, item))
+                                                    }
+                                                    @if (ChildRowContent != null)
+                                                    {
+                                                        <tr class="mud-table-row">
+                                                            <td class="mud-table-cell mud-table-child-content" colspan="1000">
+                                                                @ChildRowContent(new CellContext<T>(this, item))
+                                                            </td>
+                                                        </tr>
+                                                    }
                                                 }
                                                 @{ rowIndex++; }
                                             </ChildContent>
@@ -316,20 +323,27 @@
                                                     if (!column.HiddenState.Value)
                                                     {
                                                         @Cell(column, item)
-                                                    }
+                                                    } 
                                                 }
                                             </CascadingValue>
-                                        </tr>
-                                        @if (ChildRowContent != null && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
-                                        {
-                                            <tr class="mud-table-row">
-                                                <td class="mud-table-cell" colspan="1000">
-                                                    @ChildRowContent(new CellContext<T>(this, item))
-                                                </td>
-                                            </tr>
-                                        }
-                                        @{ rowIndex++; }
-                                    </ChildContent>
+                                           </tr>
+                                            @if ((ChildRowContent != null || ChildRowRenderer != null) && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
+                                            {
+                                                @if (ChildRowRenderer != null)
+                                                {
+                                                    @ChildRowRenderer(new CellContext<T>(this, item))
+                                                }
+                                                @if (ChildRowContent != null)
+                                                {
+                                                    <tr class="mud-table-row">
+                                                        <td class="mud-table-cell mud-table-child-content" colspan="1000">
+                                                            @ChildRowContent(new CellContext<T>(this, item))
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                            @{ rowIndex++; }
+                                            </ChildContent>
                                 </MudVirtualize>
                             }
                         }
