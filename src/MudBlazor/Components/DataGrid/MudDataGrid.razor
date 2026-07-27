@@ -263,24 +263,24 @@
                                                                 @Cell(column, item)
                                                             } 
                                                         }
-                                                </CascadingValue>
-                                            </tr>
-                                            @if ((ChildRowContent != null || ChildRowRenderer != null) && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
-                                            {
-                                                @if (ChildRowRenderer != null)
+                                                    </CascadingValue>
+                                                </tr>
+                                                @if ((ChildRowContent != null || ChildRowRenderer != null) && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
                                                 {
-                                                    @ChildRowRenderer(new CellContext<T>(this, item))
+                                                    @if (ChildRowRenderer != null)
+                                                    {
+                                                        @ChildRowRenderer(new CellContext<T>(this, item))
+                                                    }
+                                                    @if (ChildRowContent != null)
+                                                    {
+                                                        <tr class="mud-table-row">
+                                                            <td class="mud-table-cell mud-table-child-content" colspan="1000">
+                                                                @ChildRowContent(new CellContext<T>(this, item))
+                                                            </td>
+                                                        </tr>
+                                                    }
                                                 }
-                                                @if (ChildRowContent != null)
-                                                {
-                                                    <tr class="mud-table-row">
-                                                        <td class="mud-table-cell mud-table-child-content" colspan="1000">
-                                                            @ChildRowContent(new CellContext<T>(this, item))
-                                                        </td>
-                                                    </tr>
-                                                }
-                                            }
-                                            @{ rowIndex++; }
+                                                @{ rowIndex++; }
                                             </ChildContent>
                                         </MudVirtualize>
                                         @*Group Footer*@
@@ -309,24 +309,24 @@
                                         }
                                     </Placeholder>
 
-                                            <ChildContent>
-                                                @{ var rowClass = new CssBuilder(RowClass).AddClass(RowClassFunc?.Invoke(item, rowIndex)).Build(); }
-                                                @{ var rowStyle = new StyleBuilder().AddStyle(RowStyle).AddStyle(RowStyleFunc?.Invoke(item, rowIndex)).Build(); }
-                                                @{ var tmpRowIndex = rowIndex; }
-                                                <tr class="mud-table-row @rowClass" Style="@rowStyle" @key="item" 
-                                                    @onclick="@((args) => OnRowClickedAsync(args, item, tmpRowIndex))" 
-                                                    @oncontextmenu="@((args) => OnContextMenuClickedAsync(args, item, tmpRowIndex))"
-                                                    @oncontextmenu:preventDefault="@(RowContextMenuClick.HasDelegate ? true : false)">
-                                                    <CascadingValue Value="@Validator" IsFixed="true">
-                                                        @foreach (var column in RenderedColumns)
-                                                        {
-                                                            if (!column.HiddenState.Value)
-                                                            {
-                                                                @Cell(column, item)
-                                                            } 
-                                                        }
-                                                </CascadingValue>
-                                            </tr>
+                                    <ChildContent>
+                                        @{ var rowClass = new CssBuilder(RowClass).AddClass(RowClassFunc?.Invoke(item, rowIndex)).Build(); }
+                                        @{ var rowStyle = new StyleBuilder().AddStyle(RowStyle).AddStyle(RowStyleFunc?.Invoke(item, rowIndex)).Build(); }
+                                        @{ var tmpRowIndex = rowIndex; }
+                                        <tr class="mud-table-row @rowClass" Style="@rowStyle" @key="item" 
+                                            @onclick="@((args) => OnRowClickedAsync(args, item, tmpRowIndex))" 
+                                            @oncontextmenu="@((args) => OnContextMenuClickedAsync(args, item, tmpRowIndex))"
+                                            @oncontextmenu:preventDefault="@(RowContextMenuClick.HasDelegate ? true : false)">
+                                            <CascadingValue Value="@Validator" IsFixed="true">
+                                                @foreach (var column in RenderedColumns)
+                                                {
+                                                    if (!column.HiddenState.Value)
+                                                    {
+                                                        @Cell(column, item)
+                                                    } 
+                                                }
+                                            </CascadingValue>
+                                           </tr>
                                             @if ((ChildRowContent != null || ChildRowRenderer != null) && (_openHierarchies.Contains(item) || !hasHierarchyColumn))
                                             {
                                                 @if (ChildRowRenderer != null)
